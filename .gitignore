@@ -1,4 +1,9 @@
+# Settings files hold API keys: never commit them. Only the empty template is shared.
 .env
+.env.*
+!.env.example
+env
 .venv/
 __pycache__/
+.pytest_cache/
 .DS_Store
