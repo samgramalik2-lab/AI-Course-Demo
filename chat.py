@@ -1,39 +1,39 @@
-"""Chat with Qwen in the terminal. Run: uv run chat.py"""
-from openai import OpenAIError
+"""Chat with Qwen or Claude in the terminal.
 
-import qwen
+Run: uv run chat.py                    (uses LLM_PROVIDER from .env, or Qwen if it is not set)
+     uv run chat.py --provider claude
+"""
+import argparse
+
+import llm
 
 
-def main() -> None:
-    client, model = qwen.client(), qwen.model()
-    system = {"role": "system", "content": "You are a helpful assistant."}
-    messages = []
-    print(f"Chatting with {model}. Type 'exit' to stop.")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--provider", choices=llm.PROVIDERS, help="which model to chat with")
+    args = parser.parse_args(argv)
+    try:
+        chat = llm.open_chat(args.provider)
+    except llm.LLMError as error:
+        print(error)
+        return 1
+    print(f"Chatting with {chat.model} ({chat.label}). Type 'exit' to stop.")
     while True:
         try:
             text = input("\nYou: ").strip()
         except (EOFError, KeyboardInterrupt):
             print()
-            return
+            return 0
         if text.lower() in {"exit", "quit"}:
-            return
+            return 0
         if not text:
             continue
-        messages.append({"role": "user", "content": text})
-        print("Qwen: ", end="", flush=True)
+        print(f"{chat.label}: ", end="", flush=True)
         try:
-            # Not streamed: some gateways in front of Qwen do not support stream=True.
-            # Only recent messages are sent, so long chats fit a small (8,192 token) context window.
-            response = client.chat.completions.create(
-                model=model, messages=[system, *messages[-9:]], max_tokens=1000)
-            reply = response.choices[0].message.content or ""
-            print(reply)
-        except OpenAIError as error:
+            print(chat.send(text) or "(no text in the reply)")
+        except llm.LLMError as error:
             print(f"\nRequest failed: {error}")
-            messages.pop()
-            continue
-        messages.append({"role": "assistant", "content": reply})
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

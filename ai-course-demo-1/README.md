@@ -1,40 +1,35 @@
-# Sahaay: customer-support demo
+# Sahaay (ai-course-demo-1)
 
-A small React + Vite website for a classroom demo. It shows a home page,
-three sample FAQ cards and a chat box with scripted replies.
+A small customer-support demo website built with React and Vite.
+All data is fictional. FAQs are read from a Supabase database. There is no live AI or login.
 
-**Everything here is demo data.** There are no live AI calls, no logins, no
-database and no real customer information.
+## Start the website
 
-## Run it
+You need Node.js installed. Open PowerShell in this folder and run:
 
-```bash
-npm install
-npm run dev
+```powershell
+npm.cmd install
+npm.cmd run dev
 ```
 
-Then open the address it prints (usually http://localhost:5173).
+Open the address it prints, usually http://localhost:5173.
+To stop the website, press `Ctrl + C` in PowerShell.
 
-## Where things are
+(`npm.cmd` is used because Windows often blocks plain `npm` in PowerShell.)
 
-- `src/demoData.js`: the fictional FAQs and chat replies (edit these first)
+## Connect Supabase
+
+1. Run the file in `supabase/migrations` once in the Supabase SQL Editor.
+2. Copy `.env.example` to `.env.local` if you don't have that file yet.
+3. Fill in your Project URL and publishable key, then restart the website.
+
+Never use a secret key, service_role key or database password in this project.
+If Supabase can't be reached, the page says so and shows built-in sample FAQs.
+
+## What to edit
+
+- FAQ cards and answers: the `faq_entries` table in the Supabase Table Editor
+- `src/getReply.js`: how the chat matches words to an FAQ
+- `src/demoData.js`: the welcome message and backup FAQs
 - `src/App.jsx`: the page layout and chat behaviour
-- `src/App.css`, `src/index.css`: the styling
-
-## Connect to Supabase (optional)
-
-The FAQ cards can be loaded from a Supabase table. Without this, the site
-uses the local demo data and says "Local demo data" above the cards.
-
-1. In Supabase, open **SQL Editor**, paste in `supabase/setup.sql` and press **Run**.
-   This creates a read-only `faqs` table with three fictional rows.
-2. In Supabase, open **Project Settings -> API Keys** and copy the
-   **publishable key** (starts with `sb_publishable_`).
-3. Open `.env.local` and paste the key after `VITE_SUPABASE_PUBLISHABLE_KEY=`.
-4. Stop and restart `npm run dev`. The cards should now say "Loaded from Supabase".
-
-**Never** put the database password or a secret / service_role key in this
-project. Anything in a `VITE_` setting is visible to every website visitor.
-`.env.local` is ignored by git, so it won't be saved to version control.
-
-The `.claude/skills/` folder holds Supabase's helper guides for Claude Code.
+- `src/styles.css`: colours, spacing and fonts
