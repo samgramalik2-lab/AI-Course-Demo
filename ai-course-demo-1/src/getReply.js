@@ -7,8 +7,6 @@ const commonWords = new Set(
 
 // Different words for the same thing.
 const sameMeaning = {
-  refund: 'return',
-  exchange: 'return',
   track: 'order',
   tracking: 'order',
   parcel: 'order',
@@ -16,6 +14,8 @@ const sameMeaning = {
   arrive: 'order',
   move: 'address',
   moved: 'address',
+  failed: 'fail',
+  broken: 'damaged',
 }
 
 function importantWords(text) {
@@ -34,14 +34,18 @@ export function getReply(message, faqs) {
   const asked = importantWords(message)
   let best = null
   let bestScore = 0
+  let bestLength = Infinity
 
   for (const faq of faqs) {
-    const score = [...importantWords(faq.question)].filter((word) =>
+    const words = [...importantWords(faq.question)]
+    const score = words.filter((word) =>
       asked.has(word),
     ).length
-    if (score > bestScore) {
+    // On a tie, the shorter question is the closer match.
+    if (score > bestScore || (score > 0 && score === bestScore && words.length < bestLength)) {
       best = faq
       bestScore = score
+      bestLength = words.length
     }
   }
 

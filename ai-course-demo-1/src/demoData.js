@@ -26,4 +26,16 @@ export const sampleFaqs = [
     answer:
       'Yes. In this demo shop, you can change the address until the order is shipped.',
   },
+  {
+    id: 'refunds',
+    question: 'How long do refunds take?',
+    answer:
+      'In this demo shop, refunds arrive within 5 days after we receive your returned item.',
+  },
+  {
+    id: 'exchange',
+    question: 'Can I exchange an item for another size?',
+    answer:
+      'Yes. In this demo shop, size exchanges are free within 14 days of delivery, as long as the new size is in stock.',
+  },
 ]
