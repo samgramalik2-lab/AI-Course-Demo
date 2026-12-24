@@ -19,7 +19,7 @@ To stop the website, press `Ctrl + C` in PowerShell.
 
 ## Connect Supabase
 
-1. Run the file in `supabase/migrations` once in the Supabase SQL Editor.
+1. Run the file in `supabase/migrations` once in the Supabase SQL Editor. Then run `supabase/seed.sql` to add 20 more fictional FAQs.
 2. Copy `.env.example` to `.env.local` if you don't have that file yet.
 3. Fill in your Project URL and publishable key, then restart the website.
 
@@ -33,3 +33,4 @@ If Supabase can't be reached, the page says so and shows built-in sample FAQs.
 - `src/demoData.js`: the welcome message and backup FAQs
 - `src/App.jsx`: the page layout and chat behaviour
 - `src/styles.css`: colours, spacing and fonts
+- `src/HolidayEffects.jsx`: the confetti, snow and lights shown by the Ritu button
